@@ -10,9 +10,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-final helperAnalyticsProvider = FutureProvider<Map<String, dynamic>>((ref) async {
+final helperAnalyticsProvider =
+    FutureProvider<Map<String, dynamic>>((ref) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.get<Map<String, dynamic>>('/helper-analytics/overview');
+  final response =
+      await dio.get<Map<String, dynamic>>('/helper-analytics/overview');
   return response.data ?? {};
 });
 
@@ -29,24 +31,37 @@ class HelperDashboardScreen extends ConsumerWidget {
       alternateModeRoute: RouteNames.requesterDashboard,
       alternateModeLabel: 'Requester mode',
       actions: [
-        IconButton(icon: const Icon(Icons.person_outline), onPressed: () => context.push(RouteNames.helperProfile)),
-        IconButton(icon: const Icon(Icons.notifications_outlined), onPressed: () => context.push(RouteNames.notifications)),
+        IconButton(
+            icon: const Icon(Icons.person_outline),
+            onPressed: () => context.push(RouteNames.helperProfile)),
+        IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () => context.push(RouteNames.notifications)),
       ],
       child: analytics.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(helperAnalyticsProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(helperAnalyticsProvider)),
         data: (data) => RefreshIndicator(
           onRefresh: () async => ref.invalidate(helperAnalyticsProvider),
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text('Overview', style: Theme.of(context).textTheme.headlineSmall),
+              Text('Overview',
+                  style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(child: _StatCard(title: 'Assigned', value: '${data['assignedTasks'] ?? 0}')),
+                  Expanded(
+                      child: _StatCard(
+                          title: 'Assigned',
+                          value: '${data['assignedTasks'] ?? 0}')),
                   const SizedBox(width: 12),
-                  Expanded(child: _StatCard(title: 'Completed', value: '${data['completedTasks'] ?? 0}')),
+                  Expanded(
+                      child: _StatCard(
+                          title: 'Completed',
+                          value: '${data['completedTasks'] ?? 0}')),
                 ],
               ),
               const SizedBox(height: 12),
@@ -54,7 +69,8 @@ class HelperDashboardScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Total earnings', style: TextStyle(fontWeight: FontWeight.w600)),
+                    const Text('Total earnings',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
                     Text(
                       Formatters.currency((data['totalEarnings'] as num?) ?? 0),
                       style: Theme.of(context).textTheme.headlineSmall,
@@ -63,7 +79,8 @@ class HelperDashboardScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              _UpgradeCard(onTap: () => context.push(RouteNames.helperSubscription)),
+              _UpgradeCard(
+                  onTap: () => context.push(RouteNames.helperSubscription)),
               const SizedBox(height: 12),
               Card(
                 child: ListTile(
@@ -116,7 +133,8 @@ class _UpgradeCard extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.workspace_premium, color: Colors.white, size: 26),
+              child: const Icon(Icons.workspace_premium,
+                  color: Colors.white, size: 26),
             ),
             const SizedBox(width: 14),
             const Expanded(
@@ -125,17 +143,22 @@ class _UpgradeCard extends StatelessWidget {
                 children: [
                   Text(
                     'Upgrade your plan',
-                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800),
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800),
                   ),
                   SizedBox(height: 2),
                   Text(
                     'Get more visibility, apply to more tasks, and unlock Verified Pro perks.',
-                    style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.3),
+                    style: TextStyle(
+                        color: Colors.white70, fontSize: 12, height: 1.3),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios, color: Colors.white70, size: 16),
+            const Icon(Icons.arrow_forward_ios,
+                color: Colors.white70, size: 16),
           ],
         ),
       ),

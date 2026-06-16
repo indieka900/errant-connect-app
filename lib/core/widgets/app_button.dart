@@ -44,14 +44,18 @@ class AppButton extends StatelessWidget {
               key: const ValueKey('loading'),
               height: 22,
               width: 22,
-              child: CircularProgressIndicator(strokeWidth: 2.4, color: spinnerColor),
+              child: CircularProgressIndicator(
+                  strokeWidth: 2.4, color: spinnerColor),
             )
           : Row(
               key: const ValueKey('label'),
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (icon != null) ...[Icon(icon, size: 19), const SizedBox(width: 8)],
+                if (icon != null) ...[
+                  Icon(icon, size: 19),
+                  const SizedBox(width: 8)
+                ],
                 Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
               ],
             ),

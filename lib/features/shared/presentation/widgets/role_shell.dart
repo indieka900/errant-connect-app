@@ -1,6 +1,7 @@
 import 'package:errantconnect_mobile/app/router/route_names.dart';
 import 'package:errantconnect_mobile/core/widgets/root_pop_scope.dart';
 import 'package:errantconnect_mobile/features/auth/presentation/providers/auth_provider.dart';
+import 'package:errantconnect_mobile/features/chat/data/chat_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -252,6 +253,7 @@ class RoleShell extends ConsumerWidget {
           ],
         ),
         body: SafeArea(top: false, child: child),
+        floatingActionButton: const _FloatingChatButton(),
         bottomNavigationBar: items.length <= 5
             ? NavigationBar(
                 selectedIndex: index.clamp(0, items.length - 1),
@@ -269,6 +271,53 @@ class RoleShell extends ConsumerWidget {
               )
             : null,
       ),
+    );
+  }
+}
+
+class _FloatingChatButton extends ConsumerWidget {
+  const _FloatingChatButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rooms = ref.watch(chatRoomsProvider).valueOrNull ?? const [];
+    final unread = unreadChatCount(rooms);
+    final theme = Theme.of(context);
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        FloatingActionButton(
+          heroTag: 'global-chat-fab',
+          tooltip: 'Messages',
+          onPressed: () => context.push(RouteNames.chat),
+          child: const Icon(Icons.chat_bubble_outline),
+        ),
+        if (unread > 0)
+          Positioned(
+            top: -5,
+            right: -5,
+            child: Container(
+              height: 22,
+              constraints: const BoxConstraints(minWidth: 22),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.error,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: theme.colorScheme.surface, width: 2),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                unread > 9 ? '9+' : '$unread',
+                style: TextStyle(
+                  color: theme.colorScheme.onError,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

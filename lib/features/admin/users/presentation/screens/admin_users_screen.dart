@@ -22,7 +22,8 @@ class AdminUsersScreen extends StatelessWidget {
     );
   }
 
-  void _showActions(BuildContext context, WidgetRef ref, Map<String, dynamic> user) {
+  void _showActions(
+      BuildContext context, WidgetRef ref, Map<String, dynamic> user) {
     showModalBottomSheet(
       context: context,
       builder: (ctx) => SafeArea(
@@ -33,8 +34,13 @@ class AdminUsersScreen extends StatelessWidget {
               title: const Text('Suspend user'),
               onTap: () async {
                 Navigator.pop(ctx);
-                await ref.read(adminRemoteDatasourceProvider).post('/admin/users/${user['id']}/suspend', {'reason': 'Policy violation'});
-                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('User suspended')));
+                await ref.read(adminRemoteDatasourceProvider).post(
+                    '/admin/users/${user['id']}/suspend',
+                    {'reason': 'Policy violation'});
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('User suspended')));
+                }
               },
             ),
           ],

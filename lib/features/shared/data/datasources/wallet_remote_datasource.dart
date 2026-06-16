@@ -24,7 +24,8 @@ class WalletRemoteDatasource {
 
   Future<List<Map<String, dynamic>>> getTransactions({int limit = 50}) async {
     try {
-      final response = await _dio.get<dynamic>('/wallet/transactions', queryParameters: {'limit': limit});
+      final response = await _dio.get<dynamic>('/wallet/transactions',
+          queryParameters: {'limit': limit});
       return parsePaginatedList(response.data);
     } on DioException catch (e) {
       throwApiException(e);
@@ -33,14 +34,16 @@ class WalletRemoteDatasource {
 
   Future<List<Map<String, dynamic>>> getWithdrawals({int limit = 20}) async {
     try {
-      final response = await _dio.get<dynamic>('/wallet/withdrawals', queryParameters: {'limit': limit});
+      final response = await _dio.get<dynamic>('/wallet/withdrawals',
+          queryParameters: {'limit': limit});
       return parsePaginatedList(response.data);
     } on DioException catch (e) {
       throwApiException(e);
     }
   }
 
-  Future<Map<String, dynamic>> topUp({required double amount, required String phoneNumber}) async {
+  Future<Map<String, dynamic>> topUp(
+      {required double amount, required String phoneNumber}) async {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '/wallet/top-up',
@@ -54,7 +57,8 @@ class WalletRemoteDatasource {
 
   Future<Map<String, dynamic>> queryTopUp(String topUpId) async {
     try {
-      final response = await _dio.post<Map<String, dynamic>>('/wallet/top-ups/$topUpId/query-mpesa');
+      final response = await _dio
+          .post<Map<String, dynamic>>('/wallet/top-ups/$topUpId/query-mpesa');
       return response.data!;
     } on DioException catch (e) {
       throwApiException(e);

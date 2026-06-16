@@ -34,11 +34,13 @@ class _TaskDisputeScreenState extends ConsumerState<TaskDisputeScreen> {
         'description': _details.text.trim(),
       });
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Dispute opened')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Dispute opened')));
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -56,7 +58,8 @@ class _TaskDisputeScreenState extends ConsumerState<TaskDisputeScreen> {
             const SizedBox(height: 12),
             AppTextField(controller: _details, label: 'Details', maxLines: 4),
             const Spacer(),
-            AppButton(label: 'Submit dispute', loading: _loading, onPressed: _submit),
+            AppButton(
+                label: 'Submit dispute', loading: _loading, onPressed: _submit),
           ],
         ),
       ),

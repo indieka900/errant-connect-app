@@ -4,7 +4,8 @@ import 'package:errantconnect_mobile/features/shared/data/datasources/admin_remo
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final adminRiskFlagsProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final adminRiskFlagsProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
   return ref.watch(adminRemoteDatasourceProvider).listRaw('/admin/risk-flags');
 });
 
@@ -18,7 +19,9 @@ class AdminRiskFlagsScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Risk Flags')),
       body: flags.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(adminRiskFlagsProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(adminRiskFlagsProvider)),
         data: (items) => ListView.separated(
           padding: const EdgeInsets.all(16),
           itemCount: items.length,
@@ -28,7 +31,8 @@ class AdminRiskFlagsScreen extends ConsumerWidget {
             return Card(
               child: ListTile(
                 title: Text(flag['userId'] as String? ?? 'User'),
-                subtitle: Text('Score ${flag['score']} · ${(flag['reasons'] as List?)?.join(', ') ?? ''}'),
+                subtitle: Text(
+                    'Score ${flag['score']} · ${(flag['reasons'] as List?)?.join(', ') ?? ''}'),
               ),
             );
           },

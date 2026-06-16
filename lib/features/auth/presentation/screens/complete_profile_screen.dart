@@ -12,7 +12,8 @@ class CompleteProfileScreen extends ConsumerStatefulWidget {
   const CompleteProfileScreen({super.key});
 
   @override
-  ConsumerState<CompleteProfileScreen> createState() => _CompleteProfileScreenState();
+  ConsumerState<CompleteProfileScreen> createState() =>
+      _CompleteProfileScreenState();
 }
 
 class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
@@ -29,7 +30,8 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
 
   Future<void> _loadLocations() async {
     try {
-      final data = await ref.read(sharedRemoteDatasourceProvider).getLocations();
+      final data =
+          await ref.read(sharedRemoteDatasourceProvider).getLocations();
       if (!mounted) return;
       setState(() {
         _locations = data;
@@ -82,10 +84,12 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                   items: _locations
                       .map((loc) => DropdownMenuItem<String>(
                             value: loc['id'] as String,
-                            child: Text('${loc['county'] ?? ''} · ${loc['town'] ?? ''}'),
+                            child: Text(
+                                '${loc['county'] ?? ''} · ${loc['town'] ?? ''}'),
                           ))
                       .toList(),
-                  onChanged: _loading ? null : (v) => setState(() => _locationId = v),
+                  onChanged:
+                      _loading ? null : (v) => setState(() => _locationId = v),
                 ),
                 const SizedBox(height: 24),
                 AppButton(

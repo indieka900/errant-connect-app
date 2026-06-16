@@ -8,7 +8,8 @@ import 'package:errantconnect_mobile/features/shared/presentation/widgets/role_s
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final requesterPaymentsProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final requesterPaymentsProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
   return ref.watch(paymentRemoteDatasourceProvider).myPayments();
 });
 
@@ -22,10 +23,14 @@ class RequesterPaymentsScreen extends ConsumerWidget {
       title: 'Payments',
       child: payments.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(requesterPaymentsProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(requesterPaymentsProvider)),
         data: (items) {
           if (items.isEmpty) {
-            return const EmptyState(title: 'No payments', message: 'Escrow payments will appear here.');
+            return const EmptyState(
+                title: 'No payments',
+                message: 'Escrow payments will appear here.');
           }
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(requesterPaymentsProvider),
@@ -39,8 +44,11 @@ class RequesterPaymentsScreen extends ConsumerWidget {
                 return Card(
                   child: ListTile(
                     title: Text(task?['title'] as String? ?? 'Payment'),
-                    subtitle: Text(Formatters.currency((payment['amount'] as num?) ?? 0)),
-                    trailing: StatusBadge(label: payment['status'] as String? ?? '', tone: StatusTone.info),
+                    subtitle: Text(
+                        Formatters.currency((payment['amount'] as num?) ?? 0)),
+                    trailing: StatusBadge(
+                        label: payment['status'] as String? ?? '',
+                        tone: StatusTone.info),
                   ),
                 );
               },

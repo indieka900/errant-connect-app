@@ -9,13 +9,15 @@ class SecureStorageService {
 
   final FlutterSecureStorage _storage;
 
-  Future<void> write(String key, String value) => _storage.write(key: key, value: value);
+  Future<void> write(String key, String value) =>
+      _storage.write(key: key, value: value);
 
   Future<String?> read(String key) => _storage.read(key: key);
 
   Future<void> delete(String key) => _storage.delete(key: key);
 
-  Future<void> saveTokens({required String accessToken, required String refreshToken}) async {
+  Future<void> saveTokens(
+      {required String accessToken, required String refreshToken}) async {
     await write(ApiConstants.accessTokenKey, accessToken);
     await write(ApiConstants.refreshTokenKey, refreshToken);
   }
@@ -41,13 +43,15 @@ class SecureStorageService {
   }
 
   // ── Onboarding ─────────────────────────────────────────────────────────────
-  Future<void> setOnboardingSeen() => write(ApiConstants.onboardingSeenKey, 'true');
+  Future<void> setOnboardingSeen() =>
+      write(ApiConstants.onboardingSeenKey, 'true');
 
   Future<bool> hasSeenOnboarding() async =>
       (await read(ApiConstants.onboardingSeenKey)) == 'true';
 
   // ── Convenience: remember last signed-in email for the login form ──────────
-  Future<void> saveLastEmail(String email) => write(ApiConstants.lastEmailKey, email);
+  Future<void> saveLastEmail(String email) =>
+      write(ApiConstants.lastEmailKey, email);
 
   Future<String?> getLastEmail() => read(ApiConstants.lastEmailKey);
 }

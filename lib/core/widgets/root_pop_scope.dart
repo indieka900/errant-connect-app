@@ -36,8 +36,8 @@ class _RootPopScopeState extends State<RootPopScope> {
         }
 
         final location = GoRouterState.of(context).matchedLocation;
-        final atHome =
-            location == widget.homeRoute || location.startsWith(widget.homeRoute);
+        final atHome = location == widget.homeRoute ||
+            location.startsWith(widget.homeRoute);
         if (!atHome) {
           context.go(widget.homeRoute);
           return;

@@ -8,7 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 Future<String> uploadPrivateFile(WidgetRef ref, File file) async {
   final ds = ref.read(sharedRemoteDatasourceProvider);
   final formData = FormData.fromMap({
-    'file': await MultipartFile.fromFile(file.path, filename: file.path.split(Platform.pathSeparator).last),
+    'file': await MultipartFile.fromFile(file.path,
+        filename: file.path.split(Platform.pathSeparator).last),
     'visibility': 'PRIVATE',
   });
   final result = await ds.uploadFile(formData);

@@ -13,7 +13,8 @@ class AdminTasksScreen extends StatelessWidget {
       itemBuilder: (_, item, __) => Card(
         child: ListTile(
           title: Text(item['title'] as String? ?? 'Task'),
-          subtitle: Text('${item['status']} · ${Formatters.currency((item['budget'] as num?) ?? 0)}'),
+          subtitle: Text(
+              '${item['status']} · ${Formatters.currency((item['budget'] as num?) ?? 0)}'),
         ),
       ),
     );

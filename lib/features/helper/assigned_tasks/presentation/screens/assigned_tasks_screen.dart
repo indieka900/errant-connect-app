@@ -13,8 +13,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
-final assignedTasksProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
-  final result = await ref.watch(taskRemoteDatasourceProvider).myTasks(mode: 'helper');
+final assignedTasksProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
+  final result =
+      await ref.watch(taskRemoteDatasourceProvider).myTasks(mode: 'helper');
   final data = result['data'];
   if (data is List) return data.cast<Map<String, dynamic>>();
   return [];
@@ -23,26 +25,32 @@ final assignedTasksProvider = FutureProvider<List<Map<String, dynamic>>>((ref) a
 class AssignedTasksScreen extends ConsumerWidget {
   const AssignedTasksScreen({super.key});
 
-  Future<void> _submitProof(BuildContext context, WidgetRef ref, Map<String, dynamic> task) async {
+  Future<void> _submitProof(
+      BuildContext context, WidgetRef ref, Map<String, dynamic> task) async {
     final picker = ImagePicker();
     final files = await picker.pickMultiImage();
     if (files.isEmpty || !context.mounted) return;
-    final proofTypes = (task['requiredProofTypes'] as List?)?.cast<String>() ?? ['PHOTO'];
+    final proofTypes =
+        (task['requiredProofTypes'] as List?)?.cast<String>() ?? ['PHOTO'];
     try {
       for (final xfile in files) {
         final url = await uploadPrivateFile(ref, File(xfile.path));
-        await ref.read(taskRemoteDatasourceProvider).submitProof(task['id'] as String, {
+        await ref
+            .read(taskRemoteDatasourceProvider)
+            .submitProof(task['id'] as String, {
           'proofType': proofTypes.first,
           'fileUrl': url,
         });
       }
       ref.invalidate(assignedTasksProvider);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Proof submitted')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Proof submitted')));
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     }
   }
@@ -54,11 +62,18 @@ class AssignedTasksScreen extends ConsumerWidget {
       title: 'Assigned Tasks',
       child: tasks.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(assignedTasksProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(assignedTasksProvider)),
         data: (items) {
-          final assigned = items.where((t) => ['ASSIGNED', 'IN_PROGRESS', 'SUBMITTED'].contains(t['status'])).toList();
+          final assigned = items
+              .where((t) => ['ASSIGNED', 'IN_PROGRESS', 'SUBMITTED']
+                  .contains(t['status']))
+              .toList();
           if (assigned.isEmpty) {
-            return const EmptyState(title: 'No assigned tasks', message: 'Apply to tasks to get assignments.');
+            return const EmptyState(
+                title: 'No assigned tasks',
+                message: 'Apply to tasks to get assignments.');
           }
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(assignedTasksProvider),
@@ -78,24 +93,34 @@ class AssignedTasksScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Text(task['title'] as String? ?? 'Task', style: Theme.of(context).textTheme.titleMedium)),
+                            Expanded(
+                                child: Text(task['title'] as String? ?? 'Task',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium)),
                             StatusBadge(label: status, tone: StatusTone.info),
                           ],
                         ),
-                        Text(Formatters.currency((task['budget'] as num?) ?? 0)),
+                        Text(
+                            Formatters.currency((task['budget'] as num?) ?? 0)),
                         const SizedBox(height: 8),
                         Row(
                           children: [
-                            TextButton(onPressed: () => context.push('/tasks/$id'), child: const Text('Details')),
+                            TextButton(
+                                onPressed: () => context.push('/tasks/$id'),
+                                child: const Text('Details')),
                             if (status == 'IN_PROGRESS')
                               FilledButton(
-                                onPressed: () => _submitProof(context, ref, task),
+                                onPressed: () =>
+                                    _submitProof(context, ref, task),
                                 child: const Text('Submit proof'),
                               ),
                             if (status == 'ASSIGNED')
                               FilledButton(
                                 onPressed: () async {
-                                  await ref.read(taskRemoteDatasourceProvider).updateTaskStatus(id, 'IN_PROGRESS');
+                                  await ref
+                                      .read(taskRemoteDatasourceProvider)
+                                      .updateTaskStatus(id, 'IN_PROGRESS');
                                   ref.invalidate(assignedTasksProvider);
                                 },
                                 child: const Text('Start'),

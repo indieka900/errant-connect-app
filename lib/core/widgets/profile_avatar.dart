@@ -32,7 +32,8 @@ class ProfileAvatar extends StatelessWidget {
 
     return CircleAvatar(
       radius: radius,
-      backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
+      backgroundColor:
+          Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
       child: Text(
         initials.isEmpty ? '?' : initials,
         style: TextStyle(

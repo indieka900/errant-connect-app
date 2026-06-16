@@ -51,7 +51,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           );
       if (!mounted) return;
       AppToast.success('Signed in successfully');
-      context.go(user.needsOnboarding ? RouteNames.completeProfile : user.homeRoute);
+      context.go(
+          user.needsOnboarding ? RouteNames.completeProfile : user.homeRoute);
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = e.toString());
@@ -70,11 +71,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text("Don't have an account? ",
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           GestureDetector(
             onTap: busy ? null : () => context.go(RouteNames.register),
             child: Text('Create one free',
-                style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w700)),
+                style: TextStyle(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -90,7 +94,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               prefixIcon: Icons.mail_outline,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.username, AutofillHints.email],
+              autofillHints: const [
+                AutofillHints.username,
+                AutofillHints.email
+              ],
               validator: Validators.email,
               enabled: !busy,
             ),
@@ -110,7 +117,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: busy ? null : () => context.push(RouteNames.forgotPassword),
+                onPressed:
+                    busy ? null : () => context.push(RouteNames.forgotPassword),
                 child: const Text('Forgot password?'),
               ),
             ),
@@ -147,7 +155,8 @@ class _ErrorBanner extends StatelessWidget {
           Icon(Icons.error_outline, color: scheme.error, size: 18),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(message, style: TextStyle(color: scheme.error, fontSize: 13)),
+            child: Text(message,
+                style: TextStyle(color: scheme.error, fontSize: 13)),
           ),
         ],
       ),

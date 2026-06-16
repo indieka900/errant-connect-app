@@ -9,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-final helperApplicationsProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final helperApplicationsProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
   return ref.watch(applicationRemoteDatasourceProvider).myApplications();
 });
 
@@ -23,10 +24,14 @@ class HelperApplicationsScreen extends ConsumerWidget {
       title: 'My Applications',
       child: apps.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(helperApplicationsProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(helperApplicationsProvider)),
         data: (items) {
           if (items.isEmpty) {
-            return const EmptyState(title: 'No applications', message: 'Browse tasks and apply to get started.');
+            return const EmptyState(
+                title: 'No applications',
+                message: 'Browse tasks and apply to get started.');
           }
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(helperApplicationsProvider),
@@ -37,15 +42,20 @@ class HelperApplicationsScreen extends ConsumerWidget {
               itemBuilder: (_, i) {
                 final app = items[i];
                 final task = app['task'] as Map<String, dynamic>?;
-                final taskId = task?['id'] as String? ?? app['taskId'] as String?;
+                final taskId =
+                    task?['id'] as String? ?? app['taskId'] as String?;
                 return Card(
                   child: ListTile(
                     title: Text(task?['title'] as String? ?? 'Application'),
                     subtitle: Text(
                       '${app['status'] as String? ?? ''} · ${Formatters.currency((app['proposedPrice'] as num?) ?? task?['budget'] as num? ?? 0)}',
                     ),
-                    trailing: StatusBadge(label: app['status'] as String? ?? 'PENDING', tone: StatusTone.info),
-                    onTap: taskId == null ? null : () => context.push('/tasks/$taskId'),
+                    trailing: StatusBadge(
+                        label: app['status'] as String? ?? 'PENDING',
+                        tone: StatusTone.info),
+                    onTap: taskId == null
+                        ? null
+                        : () => context.push('/tasks/$taskId'),
                   ),
                 );
               },

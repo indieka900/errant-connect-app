@@ -16,14 +16,17 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 });
 
 class AuthRepository {
-  AuthRepository({required AuthRemoteDatasource remote, required SecureStorageService storage})
+  AuthRepository(
+      {required AuthRemoteDatasource remote,
+      required SecureStorageService storage})
       : _remote = remote,
         _storage = storage;
 
   final AuthRemoteDatasource _remote;
   final SecureStorageService _storage;
 
-  Future<UserModel> login({required String email, required String password}) async {
+  Future<UserModel> login(
+      {required String email, required String password}) async {
     final result = await _remote.login(email: email, password: password);
     await _persistSession(result.user, result.accessToken, result.refreshToken);
     await _storage.saveLastEmail(email);
@@ -81,7 +84,8 @@ class AuthRepository {
     await _storage.clearSession();
   }
 
-  Future<void> _persistSession(UserModel user, String access, String refresh) async {
+  Future<void> _persistSession(
+      UserModel user, String access, String refresh) async {
     await _storage.saveTokens(accessToken: access, refreshToken: refresh);
     await _storage.saveUserJson(user.toJson());
   }
@@ -101,7 +105,8 @@ class AuthRepository {
   }) =>
       _remote.verifyPasswordResetOtp(resetId: resetId, code: code);
 
-  Future<void> resetPassword({required String token, required String newPassword}) =>
+  Future<void> resetPassword(
+          {required String token, required String newPassword}) =>
       _remote.resetPassword(token: token, newPassword: newPassword);
 
   Future<void> verifyEmail(String token) => _remote.verifyEmail(token);

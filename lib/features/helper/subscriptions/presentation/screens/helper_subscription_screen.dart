@@ -9,11 +9,13 @@ import 'package:errantconnect_mobile/features/shared/data/datasources/shared_rem
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final subscriptionPlansProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final subscriptionPlansProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
   return ref.watch(sharedRemoteDatasourceProvider).getSubscriptionPlans();
 });
 
-final currentSubscriptionProvider = FutureProvider<Map<String, dynamic>>((ref) async {
+final currentSubscriptionProvider =
+    FutureProvider<Map<String, dynamic>>((ref) async {
   return ref.watch(sharedRemoteDatasourceProvider).getCurrentSubscription();
 });
 
@@ -35,10 +37,12 @@ class HelperSubscriptionScreen extends ConsumerStatefulWidget {
   const HelperSubscriptionScreen({super.key});
 
   @override
-  ConsumerState<HelperSubscriptionScreen> createState() => _HelperSubscriptionScreenState();
+  ConsumerState<HelperSubscriptionScreen> createState() =>
+      _HelperSubscriptionScreenState();
 }
 
-class _HelperSubscriptionScreenState extends ConsumerState<HelperSubscriptionScreen> {
+class _HelperSubscriptionScreenState
+    extends ConsumerState<HelperSubscriptionScreen> {
   bool _annual = false;
 
   @override
@@ -62,7 +66,8 @@ class _HelperSubscriptionScreenState extends ConsumerState<HelperSubscriptionScr
               child: ListView(
                 children: const [
                   SizedBox(height: 120),
-                  Icon(Icons.workspace_premium_outlined, size: 56, color: AppColors.textTertiary),
+                  Icon(Icons.workspace_premium_outlined,
+                      size: 56, color: AppColors.textTertiary),
                   SizedBox(height: 12),
                   Center(child: Text('No plans available yet')),
                 ],
@@ -85,7 +90,8 @@ class _HelperSubscriptionScreenState extends ConsumerState<HelperSubscriptionScr
                 ),
                 const SizedBox(height: 16),
                 ...items.map((plan) {
-                  final isCurrent = (plan['name'] as String?) == currentPlanName;
+                  final isCurrent =
+                      (plan['name'] as String?) == currentPlanName;
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: _PlanCard(
@@ -113,9 +119,11 @@ class _HelperSubscriptionScreenState extends ConsumerState<HelperSubscriptionScr
 
   Future<void> _openCheckout(Map<String, dynamic> plan) async {
     final name = plan['name'] as String?;
-    final price = ((_annual ? plan['annualPrice'] : plan['monthlyPrice']) as num?) ?? 0;
+    final price =
+        ((_annual ? plan['annualPrice'] : plan['monthlyPrice']) as num?) ?? 0;
     if (name == 'FREE' || price <= 0) {
-      AppToast.info('The ${_planLabel(name)} plan is free — no payment needed.');
+      AppToast.info(
+          'The ${_planLabel(name)} plan is free — no payment needed.');
       return;
     }
 
@@ -167,12 +175,16 @@ class _CurrentPlanBanner extends StatelessWidget {
               children: [
                 Text(
                   'Current plan',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12),
+                  style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.7), fontSize: 12),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   _planLabel(planName),
-                  style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800),
                 ),
               ],
             ),
@@ -223,7 +235,8 @@ class _PlanCard extends StatelessWidget {
     final theme = Theme.of(context);
     final name = plan['name'] as String?;
     final badge = _planBadges[name];
-    final price = ((annual ? plan['annualPrice'] : plan['monthlyPrice']) as num?) ?? 0;
+    final price =
+        ((annual ? plan['annualPrice'] : plan['monthlyPrice']) as num?) ?? 0;
     final features = (plan['features'] as List?)?.cast<String>() ?? const [];
     final isFree = name == 'FREE' || price <= 0;
     final highlight = badge == 'Popular';
@@ -266,11 +279,13 @@ class _PlanCard extends StatelessWidget {
             children: [
               Text(
                 isFree ? 'Free' : Formatters.currency(price),
-                style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+                style: theme.textTheme.headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
               if (!isFree) ...[
                 const SizedBox(width: 4),
-                Text('/${annual ? 'yr' : 'mo'}', style: theme.textTheme.bodyMedium),
+                Text('/${annual ? 'yr' : 'mo'}',
+                    style: theme.textTheme.bodyMedium),
               ],
             ],
           ),
@@ -281,9 +296,11 @@ class _PlanCard extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.check_circle, size: 18, color: theme.colorScheme.primary),
+                      Icon(Icons.check_circle,
+                          size: 18, color: theme.colorScheme.primary),
                       const SizedBox(width: 8),
-                      Expanded(child: Text(f, style: theme.textTheme.bodyMedium)),
+                      Expanded(
+                          child: Text(f, style: theme.textTheme.bodyMedium)),
                     ],
                   ),
                 )),
@@ -295,7 +312,9 @@ class _PlanCard extends StatelessWidget {
                 : isFree
                     ? 'Included'
                     : 'Choose ${_planLabel(name)}',
-            variant: highlight && !isCurrent ? AppButtonVariant.primary : AppButtonVariant.secondary,
+            variant: highlight && !isCurrent
+                ? AppButtonVariant.primary
+                : AppButtonVariant.secondary,
             onPressed: (isCurrent || isFree) ? null : onChoose,
           ),
         ],
@@ -324,7 +343,8 @@ class _CheckoutSheet extends ConsumerStatefulWidget {
 
 class _CheckoutSheetState extends ConsumerState<_CheckoutSheet> {
   String _method = 'MPESA';
-  late final TextEditingController _phone = TextEditingController(text: widget.defaultPhone);
+  late final TextEditingController _phone =
+      TextEditingController(text: widget.defaultPhone);
   bool _busy = false;
   String? _status;
 
@@ -337,7 +357,10 @@ class _CheckoutSheetState extends ConsumerState<_CheckoutSheet> {
   }
 
   num get _price =>
-      ((widget.annual ? widget.plan['annualPrice'] : widget.plan['monthlyPrice']) as num?) ?? 0;
+      ((widget.annual
+          ? widget.plan['annualPrice']
+          : widget.plan['monthlyPrice']) as num?) ??
+      0;
 
   Future<void> _confirm() async {
     if (_method == 'MPESA' && _phone.text.trim().isEmpty) {
@@ -346,7 +369,9 @@ class _CheckoutSheetState extends ConsumerState<_CheckoutSheet> {
     }
     setState(() {
       _busy = true;
-      _status = _method == 'MPESA' ? 'Sending M-Pesa prompt…' : 'Processing wallet payment…';
+      _status = _method == 'MPESA'
+          ? 'Sending M-Pesa prompt…'
+          : 'Processing wallet payment…';
     });
 
     final ds = ref.read(sharedRemoteDatasourceProvider);
@@ -371,7 +396,8 @@ class _CheckoutSheetState extends ConsumerState<_CheckoutSheet> {
         AppToast.success('Subscription activated 🎉');
         Navigator.of(context).pop(true);
       } else if (status == 'INITIATED') {
-        AppToast.info('Still pending. We\'ll activate it once payment confirms.');
+        AppToast.info(
+            'Still pending. We\'ll activate it once payment confirms.');
         Navigator.of(context).pop(true);
       } else {
         setState(() {
@@ -435,7 +461,8 @@ class _CheckoutSheetState extends ConsumerState<_CheckoutSheet> {
           const SizedBox(height: 4),
           Text(
             '${Formatters.currency(_price)} · billed ${widget.annual ? 'annually' : 'monthly'}',
-            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyMedium
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 20),
           Text('Payment method', style: theme.textTheme.labelLarge),
@@ -480,7 +507,8 @@ class _CheckoutSheetState extends ConsumerState<_CheckoutSheet> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 10),
-                Expanded(child: Text(_status!, style: theme.textTheme.bodySmall)),
+                Expanded(
+                    child: Text(_status!, style: theme.textTheme.bodySmall)),
               ],
             ),
           ],
@@ -525,14 +553,21 @@ class _MethodTile extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: selected ? theme.colorScheme.primary : theme.colorScheme.outlineVariant,
+            color: selected
+                ? theme.colorScheme.primary
+                : theme.colorScheme.outlineVariant,
             width: selected ? 1.6 : 1,
           ),
-          color: selected ? theme.colorScheme.primary.withValues(alpha: 0.05) : null,
+          color: selected
+              ? theme.colorScheme.primary.withValues(alpha: 0.05)
+              : null,
         ),
         child: Row(
           children: [
-            Icon(icon, color: selected ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
+            Icon(icon,
+                color: selected
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.onSurfaceVariant),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -544,8 +579,12 @@ class _MethodTile extends StatelessWidget {
               ),
             ),
             Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-              color: selected ? theme.colorScheme.primary : theme.colorScheme.outlineVariant,
+              selected
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
+              color: selected
+                  ? theme.colorScheme.primary
+                  : theme.colorScheme.outlineVariant,
               size: 20,
             ),
           ],

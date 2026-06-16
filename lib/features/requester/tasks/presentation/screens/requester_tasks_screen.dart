@@ -9,8 +9,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-final requesterTasksProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
-  final result = await ref.watch(taskRemoteDatasourceProvider).myTasks(mode: 'requester');
+final requesterTasksProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
+  final result =
+      await ref.watch(taskRemoteDatasourceProvider).myTasks(mode: 'requester');
   final data = result['data'];
   if (data is List) return data.cast<Map<String, dynamic>>();
   return [];
@@ -27,10 +29,14 @@ class RequesterTasksScreen extends ConsumerWidget {
       title: 'My Tasks',
       child: tasks.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(requesterTasksProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(requesterTasksProvider)),
         data: (items) {
           if (items.isEmpty) {
-            return const EmptyState(title: 'No tasks yet', message: 'Create your first task to get started.');
+            return const EmptyState(
+                title: 'No tasks yet',
+                message: 'Create your first task to get started.');
           }
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(requesterTasksProvider),
@@ -43,8 +49,10 @@ class RequesterTasksScreen extends ConsumerWidget {
                 return Card(
                   child: ListTile(
                     title: Text(task['title'] as String? ?? 'Task'),
-                    subtitle: Text(Formatters.currency((task['budget'] as num?) ?? 0)),
-                    trailing: StatusBadge(label: task['status'] as String? ?? 'OPEN'),
+                    subtitle: Text(
+                        Formatters.currency((task['budget'] as num?) ?? 0)),
+                    trailing:
+                        StatusBadge(label: task['status'] as String? ?? 'OPEN'),
                     onTap: () => context.push('/tasks/${task['id']}'),
                   ),
                 );

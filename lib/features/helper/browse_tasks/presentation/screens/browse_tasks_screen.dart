@@ -9,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-final browseTasksProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final browseTasksProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
   final ds = ref.watch(taskRemoteDatasourceProvider);
   final result = await ds.browseTasks(query: {'page': 1, 'limit': 20});
   final data = result['data'];
@@ -28,10 +29,14 @@ class BrowseTasksScreen extends ConsumerWidget {
       title: 'Browse Tasks',
       child: tasks.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(browseTasksProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(browseTasksProvider)),
         data: (items) {
           if (items.isEmpty) {
-            return const EmptyState(title: 'No open tasks', message: 'Check back soon for new opportunities.');
+            return const EmptyState(
+                title: 'No open tasks',
+                message: 'Check back soon for new opportunities.');
           }
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(browseTasksProvider),
@@ -48,7 +53,9 @@ class BrowseTasksScreen extends ConsumerWidget {
                     subtitle: Text(
                       '${task['category']?['name'] ?? 'General'} · ${Formatters.currency((task['budget'] as num?) ?? 0)}',
                     ),
-                    trailing: StatusBadge(label: task['status'] as String? ?? 'OPEN', tone: StatusTone.info),
+                    trailing: StatusBadge(
+                        label: task['status'] as String? ?? 'OPEN',
+                        tone: StatusTone.info),
                     onTap: () => context.push('/tasks/$id'),
                   ),
                 );

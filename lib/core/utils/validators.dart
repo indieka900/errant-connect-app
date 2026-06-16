@@ -18,9 +18,12 @@ class Validators {
   }
 
   static String? phoneKenya(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Phone number is required';
+    if (value == null || value.trim().isEmpty) {
+      return 'Phone number is required';
+    }
     final cleaned = value.replaceAll(RegExp(r'\s+'), '');
-    if (!RegExp(r'^\+?254\d{9}$').hasMatch(cleaned) && !RegExp(r'^0\d{9}$').hasMatch(cleaned)) {
+    if (!RegExp(r'^\+?254\d{9}$').hasMatch(cleaned) &&
+        !RegExp(r'^0\d{9}$').hasMatch(cleaned)) {
       return 'Enter a valid Kenyan phone number';
     }
     return null;

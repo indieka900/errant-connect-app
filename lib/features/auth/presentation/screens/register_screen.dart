@@ -74,11 +74,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text('Already have an account? ',
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           GestureDetector(
             onTap: busy ? null : () => context.go(RouteNames.login),
             child: Text('Sign in',
-                style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w700)),
+                style: TextStyle(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -91,11 +94,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             const SizedBox(height: 8),
             SegmentedButton<String>(
               segments: const [
-                ButtonSegment(value: 'REQUESTER', label: Text('Post tasks'), icon: Icon(Icons.assignment_outlined)),
-                ButtonSegment(value: 'HELPER', label: Text('Earn helping'), icon: Icon(Icons.handshake_outlined)),
+                ButtonSegment(
+                    value: 'REQUESTER',
+                    label: Text('Post tasks'),
+                    icon: Icon(Icons.assignment_outlined)),
+                ButtonSegment(
+                    value: 'HELPER',
+                    label: Text('Earn helping'),
+                    icon: Icon(Icons.handshake_outlined)),
               ],
               selected: {_role},
-              onSelectionChanged: busy ? null : (s) => setState(() => _role = s.first),
+              onSelectionChanged:
+                  busy ? null : (s) => setState(() => _role = s.first),
               showSelectedIcon: false,
             ),
             const SizedBox(height: 20),
@@ -107,7 +117,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     label: 'First name',
                     prefixIcon: Icons.person_outline,
                     textInputAction: TextInputAction.next,
-                    validator: (v) => Validators.required(v, field: 'First name'),
+                    validator: (v) =>
+                        Validators.required(v, field: 'First name'),
                     enabled: !busy,
                   ),
                 ),
@@ -117,7 +128,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     controller: _lastName,
                     label: 'Last name',
                     textInputAction: TextInputAction.next,
-                    validator: (v) => Validators.required(v, field: 'Last name'),
+                    validator: (v) =>
+                        Validators.required(v, field: 'Last name'),
                     enabled: !busy,
                   ),
                 ),
@@ -161,7 +173,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Also help on tasks'),
-                subtitle: const Text('You can switch this on later from your profile'),
+                subtitle: const Text(
+                    'You can switch this on later from your profile'),
                 value: _canHelp,
                 onChanged: busy ? null : (v) => setState(() => _canHelp = v),
               ),
@@ -170,7 +183,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               _RegisterError(message: _error!),
             ],
             const SizedBox(height: 20),
-            AppButton(label: 'Create account', loading: busy, onPressed: _submit),
+            AppButton(
+                label: 'Create account', loading: busy, onPressed: _submit),
           ],
         ),
       ),
@@ -197,7 +211,9 @@ class _RegisterError extends StatelessWidget {
         children: [
           Icon(Icons.error_outline, color: scheme.error, size: 18),
           const SizedBox(width: 8),
-          Expanded(child: Text(message, style: TextStyle(color: scheme.error, fontSize: 13))),
+          Expanded(
+              child: Text(message,
+                  style: TextStyle(color: scheme.error, fontSize: 13))),
         ],
       ),
     );

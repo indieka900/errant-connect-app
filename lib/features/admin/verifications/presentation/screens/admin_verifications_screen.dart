@@ -1,6 +1,7 @@
 import 'package:errantconnect_mobile/features/shared/data/datasources/admin_remote_datasource.dart';
 import 'package:errantconnect_mobile/features/shared/presentation/widgets/admin_list_screen.dart';
 import 'package:flutter/material.dart';
+
 class AdminVerificationsScreen extends StatelessWidget {
   const AdminVerificationsScreen({super.key});
 
@@ -19,11 +20,16 @@ class AdminVerificationsScreen extends StatelessWidget {
                   children: [
                     IconButton(
                       icon: const Icon(Icons.check, color: Colors.green),
-                      onPressed: () => ref.read(adminRemoteDatasourceProvider).post('/admin/verification/${item['id']}/approve'),
+                      onPressed: () => ref
+                          .read(adminRemoteDatasourceProvider)
+                          .post('/admin/verification/${item['id']}/approve'),
                     ),
                     IconButton(
                       icon: const Icon(Icons.close, color: Colors.red),
-                      onPressed: () => ref.read(adminRemoteDatasourceProvider).post('/admin/verification/${item['id']}/reject', {'reason': 'Documents unclear'}),
+                      onPressed: () => ref
+                          .read(adminRemoteDatasourceProvider)
+                          .post('/admin/verification/${item['id']}/reject',
+                              {'reason': 'Documents unclear'}),
                     ),
                   ],
                 )

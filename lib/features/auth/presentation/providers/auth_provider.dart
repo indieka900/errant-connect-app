@@ -40,7 +40,8 @@ class AuthState {
 }
 
 class AuthNotifier extends StateNotifier<AuthState> {
-  AuthNotifier(this._repository) : super(const AuthState(status: AuthStatus.unknown));
+  AuthNotifier(this._repository)
+      : super(const AuthState(status: AuthStatus.unknown));
 
   final AuthRepository _repository;
 
@@ -56,7 +57,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
           onboardingSeen: true,
         );
       } else {
-        state = AuthState(status: AuthStatus.unauthenticated, onboardingSeen: seen);
+        state =
+            AuthState(status: AuthStatus.unauthenticated, onboardingSeen: seen);
       }
     } catch (e) {
       state = AuthState(
@@ -76,7 +78,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       final user = await _repository.login(email: email, password: password);
-      state = AuthState(status: AuthStatus.authenticated, user: user, onboardingSeen: true);
+      state = AuthState(
+          status: AuthStatus.authenticated, user: user, onboardingSeen: true);
       return user;
     } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());
@@ -104,7 +107,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
         role: role,
         canHelp: canHelp,
       );
-      state = AuthState(status: AuthStatus.authenticated, user: user, onboardingSeen: true);
+      state = AuthState(
+          status: AuthStatus.authenticated, user: user, onboardingSeen: true);
       return user;
     } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());
@@ -114,11 +118,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
   Future<void> logout() async {
     await _repository.logout();
-    state = const AuthState(status: AuthStatus.unauthenticated, onboardingSeen: true);
+    state = const AuthState(
+        status: AuthStatus.unauthenticated, onboardingSeen: true);
   }
 
   void setUser(UserModel user) {
-    state = AuthState(status: AuthStatus.authenticated, user: user, onboardingSeen: true);
+    state = AuthState(
+        status: AuthStatus.authenticated, user: user, onboardingSeen: true);
   }
 
   Future<void> refreshUser() async {

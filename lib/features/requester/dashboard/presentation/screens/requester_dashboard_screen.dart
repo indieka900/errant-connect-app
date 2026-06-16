@@ -9,9 +9,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-final requesterAnalyticsProvider = FutureProvider<Map<String, dynamic>>((ref) async {
+final requesterAnalyticsProvider =
+    FutureProvider<Map<String, dynamic>>((ref) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.get<Map<String, dynamic>>('/requester-analytics/overview');
+  final response =
+      await dio.get<Map<String, dynamic>>('/requester-analytics/overview');
   return response.data ?? {};
 });
 
@@ -28,24 +30,37 @@ class RequesterDashboardScreen extends ConsumerWidget {
       alternateModeRoute: RouteNames.helperDashboard,
       alternateModeLabel: 'Helper mode',
       actions: [
-        IconButton(icon: const Icon(Icons.add_circle_outline), onPressed: () => context.push(RouteNames.requesterCreateTask)),
-        IconButton(icon: const Icon(Icons.notifications_outlined), onPressed: () => context.push(RouteNames.notifications)),
+        IconButton(
+            icon: const Icon(Icons.add_circle_outline),
+            onPressed: () => context.push(RouteNames.requesterCreateTask)),
+        IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () => context.push(RouteNames.notifications)),
       ],
       child: analytics.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(requesterAnalyticsProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(requesterAnalyticsProvider)),
         data: (data) => RefreshIndicator(
           onRefresh: () async => ref.invalidate(requesterAnalyticsProvider),
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text('Overview', style: Theme.of(context).textTheme.headlineSmall),
+              Text('Overview',
+                  style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(child: _StatCard(title: 'Active tasks', value: '${data['activeTasks'] ?? 0}')),
+                  Expanded(
+                      child: _StatCard(
+                          title: 'Active tasks',
+                          value: '${data['activeTasks'] ?? 0}')),
                   const SizedBox(width: 12),
-                  Expanded(child: _StatCard(title: 'Completed', value: '${data['completedTasks'] ?? 0}')),
+                  Expanded(
+                      child: _StatCard(
+                          title: 'Completed',
+                          value: '${data['completedTasks'] ?? 0}')),
                 ],
               ),
               const SizedBox(height: 12),
@@ -53,7 +68,8 @@ class RequesterDashboardScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Spent', style: TextStyle(fontWeight: FontWeight.w600)),
+                    const Text('Spent',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
                     Text(
                       Formatters.currency((data['totalSpent'] as num?) ?? 0),
                       style: Theme.of(context).textTheme.headlineSmall,

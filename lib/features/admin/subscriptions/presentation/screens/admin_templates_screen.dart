@@ -12,7 +12,8 @@ class AdminTemplatesScreen extends StatelessWidget {
       useRawList: true,
       itemBuilder: (_, item, __) => Card(
         child: ListTile(
-          title: Text(item['name'] as String? ?? item['key'] as String? ?? 'Template'),
+          title: Text(
+              item['name'] as String? ?? item['key'] as String? ?? 'Template'),
           subtitle: Text(item['channel'] as String? ?? ''),
         ),
       ),

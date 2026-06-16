@@ -6,9 +6,11 @@ import 'package:errantconnect_mobile/core/widgets/loading_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final notificationsProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final notificationsProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
   final dio = ref.watch(dioProvider);
-  final response = await dio.get<Map<String, dynamic>>('/notifications', queryParameters: {'page': 1, 'limit': 30});
+  final response = await dio.get<Map<String, dynamic>>('/notifications',
+      queryParameters: {'page': 1, 'limit': 30});
   final data = response.data?['data'];
   if (data is List) return data.cast<Map<String, dynamic>>();
   return [];
@@ -36,10 +38,13 @@ class NotificationsScreen extends ConsumerWidget {
       ),
       body: notifications.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(notificationsProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(notificationsProvider)),
         data: (items) {
           if (items.isEmpty) {
-            return const EmptyState(title: 'No notifications', message: 'You are all caught up.');
+            return const EmptyState(
+                title: 'No notifications', message: 'You are all caught up.');
           }
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(notificationsProvider),
@@ -48,11 +53,15 @@ class NotificationsScreen extends ConsumerWidget {
               separatorBuilder: (_, __) => const Divider(height: 1),
               itemBuilder: (_, i) {
                 final n = items[i];
-                final createdAt = DateTime.tryParse(n['createdAt'] as String? ?? '');
+                final createdAt =
+                    DateTime.tryParse(n['createdAt'] as String? ?? '');
                 return ListTile(
                   title: Text(n['title'] as String? ?? 'Notification'),
                   subtitle: Text(n['message'] as String? ?? ''),
-                  trailing: createdAt == null ? null : Text(Formatters.relative(createdAt), style: Theme.of(context).textTheme.bodySmall),
+                  trailing: createdAt == null
+                      ? null
+                      : Text(Formatters.relative(createdAt),
+                          style: Theme.of(context).textTheme.bodySmall),
                 );
               },
             ),

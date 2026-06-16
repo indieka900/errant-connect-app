@@ -28,7 +28,9 @@ class EmptyState extends StatelessWidget {
             Text(title, style: AppTextStyles.h3, textAlign: TextAlign.center),
             if (message != null) ...[
               const SizedBox(height: 8),
-              Text(message!, style: AppTextStyles.bodySecondary, textAlign: TextAlign.center),
+              Text(message!,
+                  style: AppTextStyles.bodySecondary,
+                  textAlign: TextAlign.center),
             ],
             if (action != null) ...[const SizedBox(height: 20), action!],
           ],

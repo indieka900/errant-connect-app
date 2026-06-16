@@ -57,62 +57,138 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: _RouterRefresh(ref),
     redirect: (context, state) => authRedirect(context, state, auth),
     routes: [
-      GoRoute(path: RouteNames.splash, builder: (_, __) => const SplashScreen()),
-      GoRoute(path: RouteNames.onboarding, builder: (_, __) => const OnboardingScreen()),
+      GoRoute(
+          path: RouteNames.splash, builder: (_, __) => const SplashScreen()),
+      GoRoute(
+          path: RouteNames.onboarding,
+          builder: (_, __) => const OnboardingScreen()),
       GoRoute(path: RouteNames.login, builder: (_, __) => const LoginScreen()),
-      GoRoute(path: RouteNames.register, builder: (_, __) => const RegisterScreen()),
-      GoRoute(path: RouteNames.forgotPassword, builder: (_, __) => const ForgotPasswordScreen()),
+      GoRoute(
+          path: RouteNames.register,
+          builder: (_, __) => const RegisterScreen()),
+      GoRoute(
+          path: RouteNames.forgotPassword,
+          builder: (_, __) => const ForgotPasswordScreen()),
       GoRoute(
         path: RouteNames.resetPassword,
-        builder: (_, state) => ResetPasswordScreen(token: state.uri.queryParameters['token']),
+        builder: (_, state) =>
+            ResetPasswordScreen(token: state.uri.queryParameters['token']),
       ),
-      GoRoute(path: RouteNames.completeProfile, builder: (_, __) => const CompleteProfileScreen()),
-      GoRoute(path: RouteNames.pricing, builder: (_, __) => const PricingScreen()),
+      GoRoute(
+          path: RouteNames.completeProfile,
+          builder: (_, __) => const CompleteProfileScreen()),
+      GoRoute(
+          path: RouteNames.pricing, builder: (_, __) => const PricingScreen()),
       GoRoute(path: RouteNames.help, builder: (_, __) => const HelpScreen()),
-      GoRoute(path: RouteNames.notifications, builder: (_, __) => const NotificationsScreen()),
-      GoRoute(path: RouteNames.chat, builder: (_, __) => const ChatListScreen()),
+      GoRoute(
+          path: RouteNames.notifications,
+          builder: (_, __) => const NotificationsScreen()),
+      GoRoute(
+          path: RouteNames.chat, builder: (_, __) => const ChatListScreen()),
       GoRoute(
         path: RouteNames.chatRoom,
-        builder: (_, state) => ChatRoomScreen(roomId: state.pathParameters['roomId']!),
+        builder: (_, state) =>
+            ChatRoomScreen(roomId: state.pathParameters['roomId']!),
       ),
-      GoRoute(path: RouteNames.profile, builder: (_, __) => const ProfileScreen()),
-      GoRoute(path: RouteNames.settings, builder: (_, __) => const SettingsScreen()),
+      GoRoute(
+          path: RouteNames.profile, builder: (_, __) => const ProfileScreen()),
+      GoRoute(
+          path: RouteNames.settings,
+          builder: (_, __) => const SettingsScreen()),
       GoRoute(
         path: RouteNames.taskDetail,
-        builder: (_, state) => TaskDetailScreen(taskId: state.pathParameters['id']!),
+        builder: (_, state) =>
+            TaskDetailScreen(taskId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: RouteNames.taskDispute,
-        builder: (_, state) => TaskDisputeScreen(taskId: state.pathParameters['id']!),
+        builder: (_, state) =>
+            TaskDisputeScreen(taskId: state.pathParameters['id']!),
       ),
-      GoRoute(path: RouteNames.requesterDashboard, builder: (_, __) => const RequesterDashboardScreen()),
-      GoRoute(path: RouteNames.requesterCreateTask, builder: (_, __) => const CreateTaskScreen()),
-      GoRoute(path: RouteNames.requesterTasks, builder: (_, __) => const RequesterTasksScreen()),
-      GoRoute(path: RouteNames.requesterPayments, builder: (_, __) => const RequesterPaymentsScreen()),
-      GoRoute(path: RouteNames.requesterWallet, builder: (_, __) => const RequesterWalletScreen()),
-      GoRoute(path: RouteNames.requesterReviews, builder: (_, __) => const RequesterReviewsScreen()),
-      GoRoute(path: RouteNames.helperDashboard, builder: (_, __) => const HelperDashboardScreen()),
-      GoRoute(path: RouteNames.helperBrowse, builder: (_, __) => const BrowseTasksScreen()),
-      GoRoute(path: RouteNames.helperApplications, builder: (_, __) => const HelperApplicationsScreen()),
-      GoRoute(path: RouteNames.helperAssigned, builder: (_, __) => const AssignedTasksScreen()),
-      GoRoute(path: RouteNames.helperWallet, builder: (_, __) => const HelperWalletScreen()),
-      GoRoute(path: RouteNames.helperSubscription, builder: (_, __) => const HelperSubscriptionScreen()),
-      GoRoute(path: RouteNames.helperProfile, builder: (_, __) => const HelperProfileScreen()),
-      GoRoute(path: RouteNames.adminDashboard, builder: (_, __) => const AdminDashboardScreen()),
-      GoRoute(path: RouteNames.adminUsers, builder: (_, __) => const AdminUsersScreen()),
-      GoRoute(path: RouteNames.adminHelpers, builder: (_, __) => const AdminHelpersScreen()),
-      GoRoute(path: RouteNames.adminTasks, builder: (_, __) => const AdminTasksScreen()),
-      GoRoute(path: RouteNames.adminPayments, builder: (_, __) => const AdminPaymentsScreen()),
-      GoRoute(path: RouteNames.adminWithdrawals, builder: (_, __) => const AdminWithdrawalsScreen()),
-      GoRoute(path: RouteNames.adminSubscriptions, builder: (_, __) => const AdminSubscriptionsScreen()),
-      GoRoute(path: RouteNames.adminVerifications, builder: (_, __) => const AdminVerificationsScreen()),
-      GoRoute(path: RouteNames.adminDisputes, builder: (_, __) => const AdminDisputesScreen()),
-      GoRoute(path: RouteNames.adminReports, builder: (_, __) => const AdminReportsScreen()),
-      GoRoute(path: RouteNames.adminTemplates, builder: (_, __) => const AdminTemplatesScreen()),
-      GoRoute(path: RouteNames.adminBadges, builder: (_, __) => const AdminBadgesScreen()),
-      GoRoute(path: RouteNames.adminLocations, builder: (_, __) => const AdminLocationsScreen()),
-      GoRoute(path: RouteNames.adminAuditLogs, builder: (_, __) => const AdminAuditLogsScreen()),
-      GoRoute(path: RouteNames.adminRiskFlags, builder: (_, __) => const AdminRiskFlagsScreen()),
+      GoRoute(
+          path: RouteNames.requesterDashboard,
+          builder: (_, __) => const RequesterDashboardScreen()),
+      GoRoute(
+          path: RouteNames.requesterCreateTask,
+          builder: (_, __) => const CreateTaskScreen()),
+      GoRoute(
+          path: RouteNames.requesterTasks,
+          builder: (_, __) => const RequesterTasksScreen()),
+      GoRoute(
+          path: RouteNames.requesterPayments,
+          builder: (_, __) => const RequesterPaymentsScreen()),
+      GoRoute(
+          path: RouteNames.requesterWallet,
+          builder: (_, __) => const RequesterWalletScreen()),
+      GoRoute(
+          path: RouteNames.requesterReviews,
+          builder: (_, __) => const RequesterReviewsScreen()),
+      GoRoute(
+          path: RouteNames.helperDashboard,
+          builder: (_, __) => const HelperDashboardScreen()),
+      GoRoute(
+          path: RouteNames.helperBrowse,
+          builder: (_, __) => const BrowseTasksScreen()),
+      GoRoute(
+          path: RouteNames.helperApplications,
+          builder: (_, __) => const HelperApplicationsScreen()),
+      GoRoute(
+          path: RouteNames.helperAssigned,
+          builder: (_, __) => const AssignedTasksScreen()),
+      GoRoute(
+          path: RouteNames.helperWallet,
+          builder: (_, __) => const HelperWalletScreen()),
+      GoRoute(
+          path: RouteNames.helperSubscription,
+          builder: (_, __) => const HelperSubscriptionScreen()),
+      GoRoute(
+          path: RouteNames.helperProfile,
+          builder: (_, __) => const HelperProfileScreen()),
+      GoRoute(
+          path: RouteNames.adminDashboard,
+          builder: (_, __) => const AdminDashboardScreen()),
+      GoRoute(
+          path: RouteNames.adminUsers,
+          builder: (_, __) => const AdminUsersScreen()),
+      GoRoute(
+          path: RouteNames.adminHelpers,
+          builder: (_, __) => const AdminHelpersScreen()),
+      GoRoute(
+          path: RouteNames.adminTasks,
+          builder: (_, __) => const AdminTasksScreen()),
+      GoRoute(
+          path: RouteNames.adminPayments,
+          builder: (_, __) => const AdminPaymentsScreen()),
+      GoRoute(
+          path: RouteNames.adminWithdrawals,
+          builder: (_, __) => const AdminWithdrawalsScreen()),
+      GoRoute(
+          path: RouteNames.adminSubscriptions,
+          builder: (_, __) => const AdminSubscriptionsScreen()),
+      GoRoute(
+          path: RouteNames.adminVerifications,
+          builder: (_, __) => const AdminVerificationsScreen()),
+      GoRoute(
+          path: RouteNames.adminDisputes,
+          builder: (_, __) => const AdminDisputesScreen()),
+      GoRoute(
+          path: RouteNames.adminReports,
+          builder: (_, __) => const AdminReportsScreen()),
+      GoRoute(
+          path: RouteNames.adminTemplates,
+          builder: (_, __) => const AdminTemplatesScreen()),
+      GoRoute(
+          path: RouteNames.adminBadges,
+          builder: (_, __) => const AdminBadgesScreen()),
+      GoRoute(
+          path: RouteNames.adminLocations,
+          builder: (_, __) => const AdminLocationsScreen()),
+      GoRoute(
+          path: RouteNames.adminAuditLogs,
+          builder: (_, __) => const AdminAuditLogsScreen()),
+      GoRoute(
+          path: RouteNames.adminRiskFlags,
+          builder: (_, __) => const AdminRiskFlagsScreen()),
     ],
   );
 });

@@ -28,7 +28,8 @@ class NetworkBanner extends ConsumerWidget {
                 child: Center(
                   child: Text(
                     'No internet connection',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),

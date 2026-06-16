@@ -24,7 +24,8 @@ class SharedRemoteDatasource {
 
   Future<UserModel> completeOnboarding({required String locationId}) async {
     try {
-      await _dio.patch('/users/me/onboarding', data: {'locationId': locationId});
+      await _dio
+          .patch('/users/me/onboarding', data: {'locationId': locationId});
       final me = await _dio.get<Map<String, dynamic>>('/auth/me');
       return UserModel.fromJson(me.data!);
     } on DioException catch (e) {
@@ -34,7 +35,8 @@ class SharedRemoteDatasource {
 
   Future<Map<String, dynamic>> uploadFile(FormData formData) async {
     try {
-      final response = await _dio.post<Map<String, dynamic>>('/upload', data: formData);
+      final response =
+          await _dio.post<Map<String, dynamic>>('/upload', data: formData);
       return response.data!;
     } on DioException catch (e) {
       throwApiException(e);
@@ -71,7 +73,8 @@ class SharedRemoteDatasource {
   /// Current subscription envelope: `{ subscription, plan, latestPayment, queuedSubscriptions }`.
   Future<Map<String, dynamic>> getCurrentSubscription() async {
     try {
-      final response = await _dio.get<Map<String, dynamic>>('/subscriptions/me');
+      final response =
+          await _dio.get<Map<String, dynamic>>('/subscriptions/me');
       return response.data ?? {};
     } on DioException catch (e) {
       throwApiException(e);
@@ -94,7 +97,8 @@ class SharedRemoteDatasource {
           'planId': planId,
           'billingCycle': billingCycle,
           'paymentMethod': paymentMethod,
-          if (phoneNumber != null && phoneNumber.isNotEmpty) 'phoneNumber': phoneNumber,
+          if (phoneNumber != null && phoneNumber.isNotEmpty)
+            'phoneNumber': phoneNumber,
         },
       );
       return response.data!;
@@ -116,7 +120,8 @@ class SharedRemoteDatasource {
 
   Future<Map<String, dynamic>> cancelQueuedSubscription() async {
     try {
-      final response = await _dio.delete<Map<String, dynamic>>('/subscriptions/queued');
+      final response =
+          await _dio.delete<Map<String, dynamic>>('/subscriptions/queued');
       return response.data ?? {};
     } on DioException catch (e) {
       throwApiException(e);
@@ -125,7 +130,8 @@ class SharedRemoteDatasource {
 
   Future<Map<String, dynamic>?> getMyVerification() async {
     try {
-      final response = await _dio.get<Map<String, dynamic>?>('/users/me/verification');
+      final response =
+          await _dio.get<Map<String, dynamic>?>('/users/me/verification');
       return response.data;
     } on DioException catch (e) {
       throwApiException(e);
@@ -149,7 +155,8 @@ class SharedRemoteDatasource {
 
   Future<Map<String, dynamic>> createReport(Map<String, dynamic> body) async {
     try {
-      final response = await _dio.post<Map<String, dynamic>>('/reports', data: body);
+      final response =
+          await _dio.post<Map<String, dynamic>>('/reports', data: body);
       return response.data!;
     } on DioException catch (e) {
       throwApiException(e);
@@ -158,7 +165,8 @@ class SharedRemoteDatasource {
 
   Future<Map<String, dynamic>> updateProfile(Map<String, dynamic> body) async {
     try {
-      final response = await _dio.patch<Map<String, dynamic>>('/users/me', data: body);
+      final response =
+          await _dio.patch<Map<String, dynamic>>('/users/me', data: body);
       return response.data!;
     } on DioException catch (e) {
       throwApiException(e);
@@ -167,7 +175,8 @@ class SharedRemoteDatasource {
 
   Future<Map<String, dynamic>> getHelperProfile() async {
     try {
-      final response = await _dio.get<Map<String, dynamic>>('/helper-profiles/me');
+      final response =
+          await _dio.get<Map<String, dynamic>>('/helper-profiles/me');
       return response.data!;
     } on DioException catch (e) {
       throwApiException(e);
@@ -176,7 +185,8 @@ class SharedRemoteDatasource {
 
   Future<List<Map<String, dynamic>>> getReviewsGiven() async {
     try {
-      final response = await _dio.get<dynamic>('/reviews/me/given', queryParameters: {'limit': 30});
+      final response = await _dio
+          .get<dynamic>('/reviews/me/given', queryParameters: {'limit': 30});
       final data = response.data;
       if (data is Map<String, dynamic> && data['data'] is List) {
         return (data['data'] as List).cast<Map<String, dynamic>>();

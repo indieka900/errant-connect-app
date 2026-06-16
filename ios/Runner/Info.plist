@@ -26,6 +26,17 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>ErrandConnect uses the camera to attach photos for chat, task proof, and verification.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ErrandConnect uses your photo library to attach images and files.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>ErrandConnect may save generated or downloaded attachments to your photo library.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

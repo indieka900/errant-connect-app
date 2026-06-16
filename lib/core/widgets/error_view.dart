@@ -20,7 +20,10 @@ class ErrorView extends StatelessWidget {
             Text(message, textAlign: TextAlign.center),
             if (onRetry != null) ...[
               const SizedBox(height: 16),
-              AppButton(label: 'Try again', onPressed: onRetry, variant: AppButtonVariant.secondary),
+              AppButton(
+                  label: 'Try again',
+                  onPressed: onRetry,
+                  variant: AppButtonVariant.secondary),
             ],
           ],
         ),

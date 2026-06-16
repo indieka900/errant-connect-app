@@ -13,7 +13,8 @@ class AdminRemoteDatasource {
 
   final Dio _dio;
 
-  Future<List<Map<String, dynamic>>> list(String path, {Map<String, dynamic>? query}) async {
+  Future<List<Map<String, dynamic>>> list(String path,
+      {Map<String, dynamic>? query}) async {
     try {
       final response = await _dio.get<dynamic>(path, queryParameters: query);
       return parsePaginatedList(response.data);
@@ -33,7 +34,8 @@ class AdminRemoteDatasource {
     }
   }
 
-  Future<Map<String, dynamic>> patch(String path, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> patch(
+      String path, Map<String, dynamic> body) async {
     try {
       final response = await _dio.patch<Map<String, dynamic>>(path, data: body);
       return response.data ?? {};
@@ -42,7 +44,8 @@ class AdminRemoteDatasource {
     }
   }
 
-  Future<Map<String, dynamic>> post(String path, [Map<String, dynamic>? body]) async {
+  Future<Map<String, dynamic>> post(String path,
+      [Map<String, dynamic>? body]) async {
     try {
       final response = await _dio.post<Map<String, dynamic>>(path, data: body);
       return response.data ?? {};

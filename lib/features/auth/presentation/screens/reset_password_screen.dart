@@ -15,7 +15,8 @@ class ResetPasswordScreen extends ConsumerStatefulWidget {
   final String? token;
 
   @override
-  ConsumerState<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+  ConsumerState<ResetPasswordScreen> createState() =>
+      _ResetPasswordScreenState();
 }
 
 class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
@@ -74,7 +75,10 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
               onSubmitted: (_) => _submit(),
             ),
             const SizedBox(height: 20),
-            AppButton(label: 'Update password', loading: _loading, onPressed: _submit),
+            AppButton(
+                label: 'Update password',
+                loading: _loading,
+                onPressed: _submit),
           ],
         ),
       ),

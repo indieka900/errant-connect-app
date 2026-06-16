@@ -14,7 +14,8 @@ class AdminSubscriptionsScreen extends StatelessWidget {
       itemBuilder: (_, item, __) => Card(
         child: ListTile(
           title: Text(item['name'] as String? ?? 'Plan'),
-          subtitle: Text(Formatters.currency((item['monthlyPrice'] as num?) ?? 0)),
+          subtitle:
+              Text(Formatters.currency((item['monthlyPrice'] as num?) ?? 0)),
         ),
       ),
     );

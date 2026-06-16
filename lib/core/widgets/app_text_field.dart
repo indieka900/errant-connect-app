@@ -57,9 +57,13 @@ class _AppTextFieldState extends State<AppTextField> {
     Widget? suffixIcon = widget.suffix;
     if (widget.obscureText) {
       suffixIcon = IconButton(
-        icon: Icon(_obscured ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+        icon: Icon(_obscured
+            ? Icons.visibility_outlined
+            : Icons.visibility_off_outlined),
         tooltip: _obscured ? 'Show password' : 'Hide password',
-        onPressed: widget.enabled ? () => setState(() => _obscured = !_obscured) : null,
+        onPressed: widget.enabled
+            ? () => setState(() => _obscured = !_obscured)
+            : null,
       );
     }
 
@@ -81,7 +85,9 @@ class _AppTextFieldState extends State<AppTextField> {
       decoration: InputDecoration(
         labelText: widget.label,
         hintText: widget.hint,
-        prefixIcon: widget.prefixIcon != null ? Icon(widget.prefixIcon, size: 20) : null,
+        prefixIcon: widget.prefixIcon != null
+            ? Icon(widget.prefixIcon, size: 20)
+            : null,
         suffixIcon: suffixIcon,
         counterText: '',
       ),

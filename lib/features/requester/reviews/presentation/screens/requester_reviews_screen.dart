@@ -6,7 +6,8 @@ import 'package:errantconnect_mobile/features/shared/presentation/widgets/role_s
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final requesterReviewsProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final requesterReviewsProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
   return ref.watch(sharedRemoteDatasourceProvider).getReviewsGiven();
 });
 
@@ -20,10 +21,14 @@ class RequesterReviewsScreen extends ConsumerWidget {
       title: 'Reviews Given',
       child: reviews.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString(), onRetry: () => ref.invalidate(requesterReviewsProvider)),
+        error: (e, _) => ErrorView(
+            message: e.toString(),
+            onRetry: () => ref.invalidate(requesterReviewsProvider)),
         data: (items) {
           if (items.isEmpty) {
-            return const EmptyState(title: 'No reviews yet', message: 'Reviews appear after completed tasks.');
+            return const EmptyState(
+                title: 'No reviews yet',
+                message: 'Reviews appear after completed tasks.');
           }
           return ListView.separated(
             padding: const EdgeInsets.all(16),
@@ -34,11 +39,15 @@ class RequesterReviewsScreen extends ConsumerWidget {
               return Card(
                 child: ListTile(
                   title: Row(
-                    children: List.generate(5, (n) => Icon(
-                      n < ((review['rating'] as num?)?.toInt() ?? 0) ? Icons.star : Icons.star_border,
-                      color: Colors.amber,
-                      size: 18,
-                    )),
+                    children: List.generate(
+                        5,
+                        (n) => Icon(
+                              n < ((review['rating'] as num?)?.toInt() ?? 0)
+                                  ? Icons.star
+                                  : Icons.star_border,
+                              color: Colors.amber,
+                              size: 18,
+                            )),
                   ),
                   subtitle: Text(review['comment'] as String? ?? 'No comment'),
                 ),

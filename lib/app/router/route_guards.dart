@@ -4,7 +4,8 @@ import 'package:errantconnect_mobile/features/auth/presentation/providers/auth_p
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-String? authRedirect(BuildContext context, GoRouterState state, AuthState auth) {
+String? authRedirect(
+    BuildContext context, GoRouterState state, AuthState auth) {
   final path = state.matchedLocation;
   final isAuthRoute = _isPublicAuthRoute(path);
   final isSplash = path == RouteNames.splash;
@@ -36,7 +37,8 @@ String? authRedirect(BuildContext context, GoRouterState state, AuthState auth) 
   if (path.startsWith('/admin') && user.role != 'ADMIN') {
     return user.homeRoute;
   }
-  if (path.startsWith('/requester') && !(user.canRequest || user.role == 'REQUESTER')) {
+  if (path.startsWith('/requester') &&
+      !(user.canRequest || user.role == 'REQUESTER')) {
     return user.homeRoute;
   }
   if (path.startsWith('/helper') && !(user.canHelp || user.role == 'HELPER')) {

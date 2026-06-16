@@ -21,8 +21,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _OnboardContent(
       icon: Icons.assignment_outlined,
       title: 'Post errands with clear proof',
-      body:
-          'Create local tasks, set payment expectations, and request photos, '
+      body: 'Create local tasks, set payment expectations, and request photos, '
           'receipts, GPS, or written reports.',
       accent: AppColors.primary,
     ),
@@ -106,7 +105,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(999),
-                      color: i == _index ? theme.colorScheme.primary : theme.colorScheme.outlineVariant,
+                      color: i == _index
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.outlineVariant,
                     ),
                   ),
                 ),
@@ -160,7 +161,10 @@ class _OnboardPage extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(32),
                     gradient: LinearGradient(
-                      colors: [content.accent, Color.lerp(content.accent, Colors.black, 0.2)!],
+                      colors: [
+                        content.accent,
+                        Color.lerp(content.accent, Colors.black, 0.2)!
+                      ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -172,7 +176,8 @@ class _OnboardPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Icon(content.icon, size: visualSize * 0.26, color: Colors.white),
+                  child: Icon(content.icon,
+                      size: visualSize * 0.26, color: Colors.white),
                 ),
               ),
             ),
@@ -180,7 +185,8 @@ class _OnboardPage extends StatelessWidget {
             Text(
               content.title,
               textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 14),
             ConstrainedBox(

@@ -12,7 +12,8 @@ class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});
 
   @override
-  ConsumerState<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  ConsumerState<ForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
@@ -55,8 +56,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     setState(() => _loading = true);
     try {
       final repo = ref.read(authRepositoryProvider);
-      final result =
-          await repo.verifyPasswordResetOtp(resetId: _resetId!, code: _otp.text.trim());
+      final result = await repo.verifyPasswordResetOtp(
+          resetId: _resetId!, code: _otp.text.trim());
       final token = result['resetToken'] as String?;
       if (!mounted || token == null) return;
       AppToast.success('Code verified');
@@ -96,10 +97,15 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               DropdownMenuItem(value: 'EMAIL', child: Text('Email link')),
               DropdownMenuItem(value: 'PHONE', child: Text('Phone OTP')),
             ],
-            onChanged: _loading ? null : (v) => setState(() => _channel = v ?? 'EMAIL'),
+            onChanged: _loading
+                ? null
+                : (v) => setState(() => _channel = v ?? 'EMAIL'),
           ),
           const SizedBox(height: 20),
-          AppButton(label: 'Send reset', loading: _loading && !showOtp, onPressed: _startReset),
+          AppButton(
+              label: 'Send reset',
+              loading: _loading && !showOtp,
+              onPressed: _startReset),
           if (showOtp) ...[
             const SizedBox(height: 24),
             AppTextField(
@@ -110,7 +116,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               enabled: !_loading,
             ),
             const SizedBox(height: 12),
-            AppButton(label: 'Verify OTP', loading: _loading, onPressed: _verifyOtp),
+            AppButton(
+                label: 'Verify OTP', loading: _loading, onPressed: _verifyOtp),
           ],
         ],
       ),
