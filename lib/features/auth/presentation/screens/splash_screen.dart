@@ -45,7 +45,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: -0.4,
+                  letterSpacing: 0,
                   color: Colors.white,
                 ),
               ),
@@ -58,7 +58,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               SizedBox(
                 height: 26,
                 width: 26,
-                child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
+                child: CircularProgressIndicator(
+                    strokeWidth: 2.4, color: Colors.white),
               ),
             ],
           ),
@@ -94,7 +95,8 @@ class _LogoBadge extends StatelessWidget {
       alignment: Alignment.center,
       child: const Text(
         'E',
-        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 42),
+        style: TextStyle(
+            color: Colors.white, fontWeight: FontWeight.w900, fontSize: 42),
       ),
     );
   }

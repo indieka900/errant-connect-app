@@ -47,7 +47,8 @@ class AuthScaffold extends StatelessWidget {
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.all(40),
                         child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: _formMaxWidth),
+                          constraints:
+                              const BoxConstraints(maxWidth: _formMaxWidth),
                           child: form,
                         ),
                       ),
@@ -112,7 +113,8 @@ class _FormColumn extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           subtitle,
-          style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 28),
         child,
@@ -163,8 +165,9 @@ class AuthBrandMark extends StatelessWidget {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
-            letterSpacing: -0.3,
-            color: onDark ? Colors.white : Theme.of(context).colorScheme.onSurface,
+            letterSpacing: 0,
+            color:
+                onDark ? Colors.white : Theme.of(context).colorScheme.onSurface,
           ),
         ),
       ],
@@ -207,7 +210,7 @@ class _BrandPanel extends StatelessWidget {
                       fontSize: 38,
                       height: 1.1,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -234,7 +237,8 @@ class _BrandPanel extends StatelessWidget {
               ),
               Text(
                 '© 2025 ErrandConnect. Trusted by thousands across Kenya.',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.3), fontSize: 13),
+                style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.3), fontSize: 13),
               ),
             ],
           ),
@@ -265,12 +269,16 @@ class _StatCard extends StatelessWidget {
           children: [
             Text(
               value,
-              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900),
             ),
             const SizedBox(height: 4),
             Text(
               label,
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+              style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
             ),
           ],
         ),

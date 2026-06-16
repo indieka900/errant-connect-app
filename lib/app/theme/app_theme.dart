@@ -90,7 +90,7 @@ class AppTheme {
           color: textPrimary,
           fontSize: 18,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.2,
+          letterSpacing: 0,
         ),
       ),
       cardTheme: CardThemeData(
@@ -106,11 +106,14 @@ class AppTheme {
         filled: true,
         fillColor: surface,
         hintStyle: TextStyle(color: textSecondary.withValues(alpha: 0.7)),
-        labelStyle: TextStyle(color: textSecondary, fontWeight: FontWeight.w500),
-        floatingLabelStyle: TextStyle(color: scheme.primary, fontWeight: FontWeight.w600),
+        labelStyle:
+            TextStyle(color: textSecondary, fontWeight: FontWeight.w500),
+        floatingLabelStyle:
+            TextStyle(color: scheme.primary, fontWeight: FontWeight.w600),
         prefixIconColor: textSecondary,
         suffixIconColor: textSecondary,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: _inputBorder(border),
         enabledBorder: _inputBorder(border),
         focusedBorder: _inputBorder(scheme.primary, width: 1.6),
@@ -126,7 +129,8 @@ class AppTheme {
           disabledForegroundColor: Colors.white.withValues(alpha: 0.9),
           elevation: 0,
           minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           textStyle: const TextStyle(
             fontFamily: _fontFamily,
             fontWeight: FontWeight.w600,
@@ -140,7 +144,8 @@ class AppTheme {
           foregroundColor: textPrimary,
           minimumSize: const Size.fromHeight(52),
           side: BorderSide(color: border),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           textStyle: const TextStyle(
             fontFamily: _fontFamily,
             fontWeight: FontWeight.w600,
@@ -210,22 +215,26 @@ class AppTheme {
   }
 
   static TextTheme _textTheme(TextTheme base, Color primary, Color secondary) {
-    TextStyle? f(TextStyle? s) => s?.copyWith(fontFamily: _fontFamily, color: primary);
-    return base
-        .copyWith(
-          displayLarge: f(base.displayLarge),
-          displayMedium: f(base.displayMedium),
-          displaySmall: f(base.displaySmall),
-          headlineLarge: f(base.headlineLarge)?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
-          headlineMedium: f(base.headlineMedium)?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.4),
-          headlineSmall: f(base.headlineSmall)?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.3),
-          titleLarge: f(base.titleLarge)?.copyWith(fontWeight: FontWeight.w700),
-          titleMedium: f(base.titleMedium)?.copyWith(fontWeight: FontWeight.w600),
-          titleSmall: f(base.titleSmall)?.copyWith(fontWeight: FontWeight.w600),
-          bodyLarge: f(base.bodyLarge),
-          bodyMedium: f(base.bodyMedium),
-          bodySmall: base.bodySmall?.copyWith(fontFamily: _fontFamily, color: secondary),
-          labelLarge: f(base.labelLarge)?.copyWith(fontWeight: FontWeight.w600),
-        );
+    TextStyle? f(TextStyle? s) =>
+        s?.copyWith(fontFamily: _fontFamily, color: primary);
+    return base.copyWith(
+      displayLarge: f(base.displayLarge),
+      displayMedium: f(base.displayMedium),
+      displaySmall: f(base.displaySmall),
+      headlineLarge: f(base.headlineLarge)
+          ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0),
+      headlineMedium: f(base.headlineMedium)
+          ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0),
+      headlineSmall: f(base.headlineSmall)
+          ?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0),
+      titleLarge: f(base.titleLarge)?.copyWith(fontWeight: FontWeight.w700),
+      titleMedium: f(base.titleMedium)?.copyWith(fontWeight: FontWeight.w600),
+      titleSmall: f(base.titleSmall)?.copyWith(fontWeight: FontWeight.w600),
+      bodyLarge: f(base.bodyLarge),
+      bodyMedium: f(base.bodyMedium),
+      bodySmall:
+          base.bodySmall?.copyWith(fontFamily: _fontFamily, color: secondary),
+      labelLarge: f(base.labelLarge)?.copyWith(fontWeight: FontWeight.w600),
+    );
   }
 }

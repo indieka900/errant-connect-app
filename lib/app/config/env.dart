@@ -9,7 +9,8 @@ class Env {
   );
 
   static String get apiBaseUrl {
-    final dotenvValue = dotenv.env['API_BASE_URL']?.trim();
+    final dotenvValue =
+        dotenv.isInitialized ? dotenv.env['API_BASE_URL']?.trim() : null;
     if (dotenvValue != null && dotenvValue.isNotEmpty) {
       return dotenvValue;
     }

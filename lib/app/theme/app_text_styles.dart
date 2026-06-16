@@ -6,7 +6,7 @@ class AppTextStyles {
     fontSize: 28,
     fontWeight: FontWeight.w800,
     color: AppColors.textPrimary,
-    letterSpacing: -0.5,
+    letterSpacing: 0,
   );
 
   static const TextStyle h2 = TextStyle(
