@@ -1,0 +1,206 @@
+import 'package:errantconnect_mobile/app/router/route_names.dart';
+import 'package:errantconnect_mobile/core/widgets/root_pop_scope.dart';
+import 'package:errantconnect_mobile/features/auth/presentation/providers/auth_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+class ShellNavItem {
+  const ShellNavItem({required this.label, required this.icon, required this.route});
+
+  final String label;
+  final IconData icon;
+  final String route;
+}
+
+/// Single source of truth for each role's bottom-navigation tabs. Every tab
+/// screen is wrapped in the matching shell so the bottom nav, drawer and back
+/// handling stay consistent across the whole section.
+const List<ShellNavItem> requesterNavItems = [
+  ShellNavItem(label: 'Home', icon: Icons.dashboard_outlined, route: RouteNames.requesterDashboard),
+  ShellNavItem(label: 'Tasks', icon: Icons.assignment_outlined, route: RouteNames.requesterTasks),
+  ShellNavItem(label: 'Wallet', icon: Icons.account_balance_wallet_outlined, route: RouteNames.requesterWallet),
+  ShellNavItem(label: 'Payments', icon: Icons.payments_outlined, route: RouteNames.requesterPayments),
+  ShellNavItem(label: 'Reviews', icon: Icons.star_outline, route: RouteNames.requesterReviews),
+];
+
+const List<ShellNavItem> helperNavItems = [
+  ShellNavItem(label: 'Home', icon: Icons.dashboard_outlined, route: RouteNames.helperDashboard),
+  ShellNavItem(label: 'Browse', icon: Icons.search, route: RouteNames.helperBrowse),
+  ShellNavItem(label: 'Applied', icon: Icons.description_outlined, route: RouteNames.helperApplications),
+  ShellNavItem(label: 'Assigned', icon: Icons.assignment_turned_in_outlined, route: RouteNames.helperAssigned),
+  ShellNavItem(label: 'Wallet', icon: Icons.account_balance_wallet_outlined, route: RouteNames.helperWallet),
+];
+
+/// Wraps a requester tab screen body with the shared bottom nav + drawer.
+class RequesterShell extends StatelessWidget {
+  const RequesterShell({super.key, required this.title, required this.child, this.actions});
+
+  final String title;
+  final Widget child;
+  final List<Widget>? actions;
+
+  @override
+  Widget build(BuildContext context) {
+    return RoleShell(
+      title: title,
+      items: requesterNavItems,
+      alternateModeRoute: RouteNames.helperDashboard,
+      alternateModeLabel: 'Helper mode',
+      actions: actions ??
+          [
+            IconButton(
+              icon: const Icon(Icons.add_circle_outline),
+              tooltip: 'New task',
+              onPressed: () => context.push(RouteNames.requesterCreateTask),
+            ),
+            IconButton(
+              icon: const Icon(Icons.notifications_outlined),
+              tooltip: 'Notifications',
+              onPressed: () => context.push(RouteNames.notifications),
+            ),
+          ],
+      child: child,
+    );
+  }
+}
+
+/// Wraps a helper tab screen body with the shared bottom nav + drawer.
+class HelperShell extends StatelessWidget {
+  const HelperShell({super.key, required this.title, required this.child, this.actions});
+
+  final String title;
+  final Widget child;
+  final List<Widget>? actions;
+
+  @override
+  Widget build(BuildContext context) {
+    return RoleShell(
+      title: title,
+      items: helperNavItems,
+      alternateModeRoute: RouteNames.requesterDashboard,
+      alternateModeLabel: 'Requester mode',
+      actions: actions ??
+          [
+            IconButton(
+              icon: const Icon(Icons.workspace_premium_outlined),
+              tooltip: 'Plans',
+              onPressed: () => context.push(RouteNames.helperSubscription),
+            ),
+            IconButton(
+              icon: const Icon(Icons.notifications_outlined),
+              tooltip: 'Notifications',
+              onPressed: () => context.push(RouteNames.notifications),
+            ),
+          ],
+      child: child,
+    );
+  }
+}
+
+class RoleShell extends ConsumerWidget {
+  const RoleShell({
+    super.key,
+    required this.title,
+    required this.items,
+    required this.child,
+    this.actions,
+    this.onLogout,
+    this.alternateModeRoute,
+    this.alternateModeLabel,
+  });
+
+  final String title;
+  final List<ShellNavItem> items;
+  final Widget child;
+  final List<Widget>? actions;
+  final VoidCallback? onLogout;
+  final String? alternateModeRoute;
+  final String? alternateModeLabel;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final location = GoRouterState.of(context).matchedLocation;
+    final currentIndex = items.indexWhere((item) => location.startsWith(item.route));
+    final index = currentIndex < 0 ? 0 : currentIndex;
+    final user = ref.watch(authProvider).user;
+    final canSwitch = user != null && user.role != 'ADMIN' && user.canRequest && user.canHelp;
+
+    return RootPopScope(
+      homeRoute: items.isNotEmpty ? items.first.route : RouteNames.splash,
+      child: Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          ...?actions,
+          if (onLogout != null)
+            IconButton(icon: const Icon(Icons.logout), onPressed: onLogout, tooltip: 'Logout'),
+        ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: Text(
+                  title,
+                  style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+            ...items.map(
+              (item) => ListTile(
+                leading: Icon(item.icon),
+                title: Text(item.label),
+                selected: location.startsWith(item.route),
+                onTap: () {
+                  Navigator.pop(context);
+                  context.go(item.route);
+                },
+              ),
+            ),
+            if (canSwitch && alternateModeRoute != null)
+              ListTile(
+                leading: const Icon(Icons.swap_horiz),
+                title: Text(alternateModeLabel ?? 'Switch mode'),
+                onTap: () {
+                  Navigator.pop(context);
+                  context.go(alternateModeRoute!);
+                },
+              ),
+            ListTile(
+              leading: const Icon(Icons.person_outline),
+              title: const Text('Profile'),
+              onTap: () {
+                Navigator.pop(context);
+                context.push(RouteNames.profile);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings_outlined),
+              title: const Text('Settings'),
+              onTap: () {
+                Navigator.pop(context);
+                context.push(RouteNames.settings);
+              },
+            ),
+          ],
+        ),
+      ),
+      body: child,
+      bottomNavigationBar: items.length <= 5
+          ? NavigationBar(
+              selectedIndex: index.clamp(0, items.length - 1),
+              onDestinationSelected: (i) => context.go(items[i].route),
+              destinations: items
+                  .map((item) => NavigationDestination(icon: Icon(item.icon), label: item.label))
+                  .toList(),
+            )
+          : null,
+      ),
+    );
+  }
+}
